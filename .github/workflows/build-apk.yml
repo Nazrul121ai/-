@@ -56,6 +56,12 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Set minimum Android version 23 (fingerprint)
+        run: |
+          V=android/variables.gradle
+          [ -f "$V" ] && sed -i -E 's/minSdkVersion *= *[0-9]+/minSdkVersion = 23/' "$V"
+          grep -n "minSdkVersion" "$V" || true
+
       - name: Apply app icon
         run: |
           RES=android/app/src/main/res
@@ -69,10 +75,11 @@ jobs:
       - name: Sync web files
         run: npx cap sync android
 
-      - name: Notification permissions
+      - name: Notification and fingerprint permissions
         run: |
           M=android/app/src/main/AndroidManifest.xml
           grep -q POST_NOTIFICATIONS $M || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n</manifest>#' $M
+          grep -q USE_BIOMETRIC $M || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>\n</manifest>#' $M
           grep -n "uses-permission" $M
 
       - name: Build debug APK
