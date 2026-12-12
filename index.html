@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#074733">
+<title>আমার ভাই</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script>
+(function () { try {
+  var st = window.setTimeout, p = localStorage.getItem('bt'), sf = localStorage.getItem('newf') === 'off';
+  if (p && p !== 'idle' && !sf) { sf = true; localStorage.setItem('newf', 'off'); localStorage.setItem('newfAuto', p);
+    var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:6px;right:6px;top:30px;background:#7c2d12;color:#fff;padding:10px;border-radius:12px;z-index:2147483600;font-size:13px;word-break:break-all'; d.textContent = '⚠️ গতবার অ্যাপ আটকেছিল (' + p + '), তাই নতুন ফিচারগুলো সাময়িক বন্ধ। সাজান → হোম স্ক্রিনের ধরন থেকে চালু করা যায়।'; d.onclick = function () { d.remove(); }; document.documentElement.appendChild(d); st(function () { d.remove(); }, 60000); }
+  window.__SAFE = sf; window.__skipName = /^p\d+Init$/.test(p || '') ? p : '';
+  window.__skip = function (n) { return n === window.__skipName || (window.__SAFE && (n === 'p79Init')); };
+  localStorage.setItem('bt', 'start');
+  window.__bt = function (t) { if (window.__btDone) return; try { localStorage.setItem('bt', t); } catch (e) {} };
+  var idle = function () { window.__bt('idle'); window.__btDone = 1; };
+  window.setTimeout = function (f, ms) { var a = [].slice.call(arguments, 1); if (typeof f === 'function') { var g = f, lab = 'T:' + String(f).replace(/\s+/g, ' ').slice(0, 80); f = function () { window.__bt(lab); return g.apply(this, arguments); }; } return st.apply(window, [f].concat(a)); };
+  st(idle, 3000);
+  window.addEventListener('pagehide', idle); document.addEventListener('visibilitychange', function () { if (document.hidden) idle(); });
+} catch (e) {} })();
+</script>
+<script>
+window.addEventListener('error', function (e) { try { var s = document.getElementById('splash'); if (s) s.remove(); var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:70px;background:#7f1d1d;color:#fff;padding:8px 10px;border-radius:12px;z-index:99999;font-size:12px'; d.textContent = '⚠️ ত্রুটি: ' + (e.message || '') + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')'; d.onclick = function () { d.remove(); }; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 12000); } catch (x) {} });
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script src="geo.js"></script>
+<script src="i18n.js"></script>
+<script src="cloud/firebase-config.js"></script>
+<script src="cloud/cloud.js"></script>
+<script src="paid/courses.js"></script>
+<script src="paid/paid.js"></script>
+<script src="community/social.js"></script>
+<script src="app.js"></script>
+<script>
+// কম্পিউটার/ব্রাউজারে ইনস্টল ও অফলাইন চলার জন্য (ফোনের অ্যাপে এটি লাগে না)
+try { var _n = window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform();
+  if (!_n && "serviceWorker" in navigator && /^https?:$/.test(location.protocol) && location.hostname !== "localhost") navigator.serviceWorker.register("sw.js"); } catch (e) {}
+</script>
+</body>
+</html>
